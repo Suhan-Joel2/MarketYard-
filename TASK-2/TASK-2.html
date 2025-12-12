@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Agricultural Price Trend Visualizer</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Agricultural Price Trend Visualizer</h1>
+      <p class="subtitle">Upload CSV → filter → visualize trends. CSV columns required: <code>date,market,commodity,price</code></p>
+    </header>
+
+    <main class="layout">
+      <section class="left card">
+        <div class="controls">
+          <div class="row">
+            <input id="fileInput" type="file" accept=".csv,text/csv" />
+            <button id="loadSample">Load Sample</button>
+            <button id="reset" class="ghost">Reset</button>
+          </div>
+
+          <div class="row">
+            <label>Commodity
+              <select id="commoditySelect"><option value="">— all —</option></select>
+            </label>
+
+            <label>Market
+              <select id="marketSelect"><option value="">— all —</option></select>
+            </label>
+          </div>
+
+          <div class="row">
+            <label>From
+              <input id="startDate" type="date" />
+            </label>
+
+            <label>To
+              <input id="endDate" type="date" />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>Smoothing (days)
+              <input id="smoothing" type="number" min="1" placeholder="1" />
+            </label>
+
+            <div class="actions">
+              <button id="update">Update</button>
+              <button id="export" class="ghost">Export PNG</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <canvas id="priceChart"></canvas>
+        </div>
+
+        <details open class="data-table card">
+          <summary>Data table (latest 30 rows)</summary>
+          <div class="table-wrap">
+            <table id="dataTable">
+              <thead><tr><th>Date</th><th>Market</th><th>Commodity</th><th>Price</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <aside class="right">
+        <div class="card">
+          <h3>Summary</h3>
+          <div class="stats">
+            <div class="stat"><div id="avgPrice">—</div><small>Average</small></div>
+            <div class="stat"><div id="minPrice">—</div><small>Min</small></div>
+            <div class="stat"><div id="maxPrice">—</div><small>Max</small></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Quick Actions</h3>
+          <button id="showAll" class="ghost">Show All</button>
+          <button id="top5" class="ghost">Top 5 Commodities</button>
+          <button id="downloadCsv" class="ghost">Download Filtered CSV</button>
+        </div>
+
+        <div class="card about">
+          <h3>About</h3>
+          <p>CSV must include columns: <strong>date,market,commodity,price</strong>. Date ISO (YYYY-MM-DD) recommended.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>Made with ❤️ — tweak it however you want.</footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
